@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "hero": {"type": "hero", "settings": {}},
+    "marquee": {"type": "marquee", "settings": {}},
+    "featured": {"type": "featured-collection", "settings": {}}
+  },
+  "order": ["hero", "marquee", "featured"]
+}
+

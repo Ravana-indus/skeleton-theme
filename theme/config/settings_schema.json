@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Theme settings",
+    "settings": [
+      {"type":"color","id":"brand","label":"Brand color","default":"#3b0075"},
+      {"type":"text","id":"store_logo","label":"Logo text","default":"Tamil Threads"}
+    ]
+  }
+]
+
