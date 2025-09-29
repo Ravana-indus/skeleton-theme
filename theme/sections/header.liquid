@@ -1,0 +1,28 @@
+<header class="site-header">
+  <div class="container nav">
+    <a href="/" class="logo">{{ settings.store_logo | default: shop.name }}</a>
+    <nav class="menu" aria-label="Main">
+      <a href="/collections/all">Shop</a>
+      <a href="/pages/about">About</a>
+      <a href="/pages/contact">Contact</a>
+    </nav>
+    <div class="search">
+      <form action="/search" method="get" role="search">
+        <input type="search" name="q" placeholder="Search" value="{{ search.terms | escape }}"/>
+      </form>
+    </div>
+    <div class="icons">
+      <a href="/cart" aria-label="Cart">🛒</a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {"type":"text","id":"store_logo","label":"Logo text","default":"POD Store"}
+  ]
+}
+{% endschema %}
+

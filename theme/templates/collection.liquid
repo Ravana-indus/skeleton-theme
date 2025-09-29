@@ -1,0 +1,37 @@
+<section class="container" style="margin:24px auto">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 16px">
+    <h1 style="margin:0">{{ collection.title }}</h1>
+    <form method="get">
+      <select name="sort_by" onchange="this.form.submit()">
+        {% assign sort_by = collection.sort_by | default: collection.default_sort_by %}
+        <option value="best-selling" {% if sort_by == 'best-selling' %}selected{% endif %}>Best selling</option>
+        <option value="price-ascending" {% if sort_by == 'price-ascending' %}selected{% endif %}>Price, low to high</option>
+        <option value="price-descending" {% if sort_by == 'price-descending' %}selected{% endif %}>Price, high to low</option>
+        <option value="created-descending" {% if sort_by == 'created-descending' %}selected{% endif %}>Newest</option>
+      </select>
+    </form>
+  </header>
+  {% if collection.description != blank %}
+    <p>{{ collection.description }}</p>
+  {% endif %}
+  <div class="grid products">
+    {% for product in collection.products %}
+      <a class="card" href="{{ product.url }}">
+        <div class="media">
+          {% if product.featured_image %}
+            <img src="{{ product.featured_image | img_url: '540x540' }}" alt="{{ product.title | escape }}" style="width:100%;height:100%;object-fit:cover" />
+          {% endif %}
+        </div>
+        <div class="content">
+          <div style="display:flex;justify-content:space-between;gap:8px">
+            <span>{{ product.title }}</span>
+            <span class="price">{{ product.price | money }}</span>
+          </div>
+        </div>
+      </a>
+    {% else %}
+      <p>No products found.</p>
+    {% endfor %}
+  </div>
+</section>
+

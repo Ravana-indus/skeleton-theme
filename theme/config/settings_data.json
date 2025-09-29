@@ -1,0 +1,24 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "settings": {
+        "brand": "#3b0075",
+        "store_logo": "Tamil Threads"
+      },
+      "sections": {
+        "header": {
+          "type": "header",
+          "settings": {"store_logo":"Tamil Threads"}
+        },
+        "footer": {"type": "footer"},
+        "main": {
+          "type": "main",
+          "settings": {}
+        }
+      },
+      "order": ["header", "main", "footer"]
+    }
+  }
+}
+
