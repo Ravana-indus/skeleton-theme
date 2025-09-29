@@ -12,6 +12,7 @@
     <style>
       :root{ --brand: {{ settings.brand | default: '#3b0075' }}; }
     </style>
+    <link rel="icon" href="{{ 'favicon.svg' | asset_url }}" type="image/svg+xml">
   </head>
   <body class="font-body">
     {% section 'header' %}
